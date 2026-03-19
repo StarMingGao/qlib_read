@@ -26,8 +26,8 @@ setup(
     version=VERSION,
     ext_modules=[
         Extension(
-            "qlib.data._libs.rolling",
-            ["qlib/data/_libs/rolling.pyx"],
+            "qlib.data._libs.rolling",   # 编译后生成的模块可以这样导入：from qlib.data._libs import rolling
+            ["qlib/data/_libs/rolling.pyx"], # Cython 会将 .pyx 文件编译为 C++ 代码（.cpp），再由 C++ 编译器编译为共享库（如 rolling.so 或 rolling.pyd）。
             language="c++",
             include_dirs=[NUMPY_INCLUDE],
         ),
